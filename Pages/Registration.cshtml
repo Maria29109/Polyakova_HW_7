@@ -1,0 +1,61 @@
+﻿@page
+@model Polyakova_HW_7.Pages.RegistrationModel
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+<h1 class="mb-4">Регистрация нового пользователя</h1>
+
+@if (Model.Message != null)
+{
+    <p class="alert alert-success">
+        @Model.Message
+    </p>
+}
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label" asp-for="AuthData.FirstName">Имя:</label>
+        <input class="form-control" asp-for="AuthData.FirstName" />
+        <span class="text-danger" asp-validation-for="AuthData.FirstName"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="AuthData.LastName">Фамилия:</label>
+        <input class="form-control" asp-for="AuthData.LastName" />
+        <span class="text-danger" asp-validation-for="AuthData.LastName"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="AuthData.Email">Адрес электронной почты:</label>
+        <input class="form-control" asp-for="AuthData.Email" />
+        <span class="text-danger" asp-validation-for="AuthData.Email"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="AuthData.PhoneNumber">Номер телефона:</label>
+        <input class="form-control" asp-for="AuthData.PhoneNumber" />
+        <span class="text-danger" asp-validation-for="AuthData.PhoneNumber"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="AuthData.Password">Пароль:</label>
+        <input class="form-control" asp-for="AuthData.Password" />
+        <span class="text-danger" asp-validation-for="AuthData.Password"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="AuthData.ConfirmedPassword">Подтверждение пароля:</label>
+        <input class="form-control" asp-for="AuthData.ConfirmedPassword" />
+        <span class="text-danger" asp-validation-for="AuthData.ConfirmedPassword"></span>
+    </div>
+
+
+
+    <div class="mb-3">
+        <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+    </div>
+</form>
+        </div>
+    </div>
+</div>

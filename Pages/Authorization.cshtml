@@ -1,0 +1,49 @@
+﻿@page
+@model Polyakova_HW_7.Pages.AuthorizationModel
+@{
+    ViewData["Title"] = "Вход в систему";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1 class="text-center">@ViewData["Title"]</h1>
+
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input!.Email" class="form-label"></label>
+                <input asp-for="Input!.Email" class="form-control" />
+                <span asp-validation-for="Input!.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input!.Password" class="form-label"></label>
+                <input asp-for="Input!.Password" class="form-control" type="password" />
+                <span asp-validation-for="Input!.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3 form-check">
+                <input asp-for="Input!.RememberMe" class="form-check-input" />
+                <label asp-for="Input!.RememberMe" class="form-check-label"></label>
+            </div>
+
+            <div class="form-group mb-3">
+                <button type="submit" class="btn btn-primary w-100">Войти</button>
+            </div>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger">@Model.ErrorMessage</div>
+        }
+
+        <div class="text-center">
+            <a asp-page="Registration">Еще нет аккаунта? Зарегистрируйтесь</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
